@@ -71,6 +71,15 @@ pip install -e ".[test]"
 | 西湖门户单星取数 | `scripts/westlake.py` |
 | VizieR 目录清单 | `scripts/vizier_list.py` |
 
+## 示例图
+
+目标：**OGLE-BLAP-019**，已知蓝大振幅脉动变星，DREAMS DR1 中 z ≈ 17.53，r−z ≈ 0.37，
+周期 48.00461 分钟（gid 45011997）。数据为公开的 DREAMS DR1 光变，图由本工具生成。
+
+![OGLE-BLAP-019 三联图](docs/images/blap019_triplet.png)
+
+![OGLE-BLAP-019 六联图](docs/images/blap019_sixpanel.png)
+
 ## 用法示例
 
 ### 整块读取

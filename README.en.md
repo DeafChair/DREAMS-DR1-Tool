@@ -55,6 +55,16 @@ All paths can be overridden with environment variables (see `dreams/config.py`):
 | `DREAMS_DB` | `<root>/candidates.db` | optional candidate SQLite database |
 | `DREAMS_GAIA_FLAGS` | unset | optional local Gaia DR4 crossmatch parquet |
 
+## Example figures
+
+Target: **OGLE-BLAP-019**, a known blue large-amplitude pulsator in DREAMS DR1
+(z ≈ 17.53, r−z ≈ 0.37, period 48.00461 min, gid 45011997). Plots generated
+from the public DREAMS DR1 light curve with this toolkit.
+
+![OGLE-BLAP-019 triplet](docs/images/blap019_triplet.png)
+
+![OGLE-BLAP-019 six-panel figure](docs/images/blap019_sixpanel.png)
+
 ## Usage
 
 ```bash
