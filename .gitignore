@@ -23,6 +23,9 @@ manifest.json
 *.fts
 *.png
 *.jpg
+# 示例图需要入库
+!docs/images/*.png
+!docs/images/*.jpg
 *.db
 *.sqlite3
 .env
