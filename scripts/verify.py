@@ -48,6 +48,7 @@ def main(argv=None) -> int:
     ap.add_argument("--pmax", type=float, default=1440.0, help="搜索最长周期（分钟）")
     ap.add_argument("--oversample", type=float, default=5.0)
     ap.add_argument("--online", action="store_true", help="联网查 VizieR/SIMBAD/ZTF")
+    ap.add_argument("--no-ps1", action="store_true", help="不获取 PS1 彩色 cutout")
     ap.add_argument("--no-remote", action="store_true", help="只用本地缓存/h5，不联网取数")
     ap.add_argument("--out", default=None)
     ap.add_argument("--lang", default="zh", choices=["zh", "en"])
@@ -107,10 +108,21 @@ def main(argv=None) -> int:
     result["gaia"] = gaia
     result["ztf"] = ztf
 
+    ps1_png = None
+    if not args.no_ps1 and np.isfinite(ra) and np.isfinite(dec):
+        ps1_path = outdir / f"ps1_{args.stamp}_{args.star}.png"
+        ps1 = KC.ps1_cutout(ra, dec, ps1_path, size=80, timeout=120)
+        result["ps1"] = ps1
+        if ps1.get("status") == "OK":
+            ps1_png = str(ps1_path)
+        else:
+            print(f"PS1 cutout 获取失败: {ps1.get('note', '')}", file=sys.stderr)
+
     png = outdir / f"sixpanel_{args.stamp}_{args.star}.png"
     fig, _metrics = F6.sixpanel(
         str(png), t_mjd, mag, p_min, 0.0, ra, dec, zmag,
-        ps1_png=None, lang=args.lang, coh=float(coh.get("coh", float("nan"))),
+        ps1_png=ps1_png, lang=args.lang,
+        coh=float(coh.get("coh", float("nan"))),
         dpi=args.dpi, emag=emag,
     )
     result["figure"] = str(png)
