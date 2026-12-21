@@ -1,0 +1,19 @@
+# Core
+numpy
+scipy
+pandas
+h5py
+astropy
+astropy-healpix
+matplotlib
+requests
+pyarrow
+
+# Period search (CPU or CUDA)
+torch
+
+# Optional live VizieR queries
+astroquery
+
+# Tests
+pytest

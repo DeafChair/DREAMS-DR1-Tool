@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dreams-dr1-tool"
+version = "0.1.0"
+description = "Processing tools for the public DREAMS DR1 light-curve dataset"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "DREAMS DR1 Tool contributors" }]
+keywords = ["astronomy", "DREAMS", "DR1", "variable stars", "light curve", "time series"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Astronomy",
+    "Programming Language :: Python :: 3",
+]
+dependencies = [
+    "numpy",
+    "scipy",
+    "pandas",
+    "h5py",
+    "astropy",
+    "astropy-healpix",
+    "matplotlib",
+    "requests",
+    "pyarrow",
+]
+
+[project.optional-dependencies]
+period = ["torch"]
+online = ["astroquery"]
+test = ["pytest"]
+
+[tool.setuptools]
+packages = ["dreams"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
