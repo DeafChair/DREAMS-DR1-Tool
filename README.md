@@ -19,7 +19,7 @@ DR1 是 2026 年发布的第一个公开数据版本，包含 59,372,789 颗恒�
 
 使用时请引用：
 
-> Yang, H., Zang, W., Valdes, F., et al. 2026, ApJS, 286, 12
+> Yang, H., Zang, W., Valdes, F., et al. 2026, ApJS, 286, 12. DOI: [10.3847/1538-4365/ae8fd4](https://doi.org/10.3847/1538-4365/ae8fd4)
 
 ## 安装
 

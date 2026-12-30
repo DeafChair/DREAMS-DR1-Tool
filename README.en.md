@@ -20,7 +20,7 @@ The data are available through the [Westlake University DREAMS portal](https://a
 
 Please cite:
 
-> Yang, H., Zang, W., Valdes, F., et al. 2026, ApJS, 286, 12
+> Yang, H., Zang, W., Valdes, F., et al. 2026, ApJS, 286, 12. DOI: [10.3847/1538-4365/ae8fd4](https://doi.org/10.3847/1538-4365/ae8fd4)
 
 ## Install
 
